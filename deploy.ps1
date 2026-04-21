@@ -7,7 +7,7 @@
     in main.bicep.  Outputs the Traffic Manager URL and individual app URLs.
 
 .PARAMETER ResourceGroupName
-    Name of the target resource group. Default: demo-tm-web-app-01
+    Name of the target resource group. Default: demo-tm-web-app-02
 
 .PARAMETER PrimaryLocation
     Azure region for the primary web app. Default: westus2
@@ -22,7 +22,7 @@
 
 [CmdletBinding()]
 param (
-    [string]$ResourceGroupName  = 'demo-tm-web-app-01',
+    [string]$ResourceGroupName  = 'demo-tm-web-app-02',
     [string]$PrimaryLocation    = 'westus2',
     [string]$SecondaryLocation  = 'centralus'
 )

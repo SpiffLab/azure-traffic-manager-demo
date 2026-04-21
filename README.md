@@ -47,7 +47,7 @@ unhealthy, Traffic Manager automatically routes to the **secondary**
 
 The script will:
 1. Authenticate to Azure (if not already signed in)
-2. Create the `demo-tm-web-app-01` resource group
+2. Create the `demo-tm-web-app-02` resource group
 3. Deploy all resources via Bicep
 4. Print the Traffic Manager URL and individual app URLs
 
@@ -60,10 +60,10 @@ The script will:
 ### Azure CLI alternative
 
 ```bash
-az group create --name demo-tm-web-app-01 --location westus2
+az group create --name demo-tm-web-app-02 --location westus2
 
 az deployment group create \
-  --resource-group demo-tm-web-app-01 \
+  --resource-group demo-tm-web-app-02 \
   --template-file main.bicep
 ```
 
@@ -72,13 +72,13 @@ az deployment group create \
 1. Open the **Traffic Manager URL** in a browser — traffic goes to West US 2.
 2. Stop the primary app:
    ```powershell
-   Stop-AzWebApp -ResourceGroupName demo-tm-web-app-01 -Name <primary-app-name>
+   Stop-AzWebApp -ResourceGroupName demo-tm-web-app-02 -Name <primary-app-name>
    ```
 3. Wait ~30 seconds for the health probe to detect the failure.
 4. Refresh the Traffic Manager URL — traffic now goes to Central US.
 5. Restart the primary app to restore normal routing:
    ```powershell
-   Start-AzWebApp -ResourceGroupName demo-tm-web-app-01 -Name <primary-app-name>
+   Start-AzWebApp -ResourceGroupName demo-tm-web-app-02 -Name <primary-app-name>
    ```
 
 ## Project Structure
@@ -96,7 +96,7 @@ az deployment group create \
 ## Clean Up
 
 ```powershell
-Remove-AzResourceGroup -Name demo-tm-web-app-01 -Force
+Remove-AzResourceGroup -Name demo-tm-web-app-02 -Force
 ```
 
 ## License
